@@ -1,12 +1,14 @@
 import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import urlRoutes from "./routes/urlRoutes.js";
 
 dotenv.config();
 
 const app = express();
 
 app.use(express.json());
+app.use("/api/urls", urlRoutes);
 
 app.get("/", (req, res) => {
     res.send("URL Shortener API is running!");
