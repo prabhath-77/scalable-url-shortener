@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import urlRoutes from "./routes/urlRoutes.js";
+import { redirectUrl } from "./controllers/urlController.js";
 
 dotenv.config();
 
@@ -13,6 +14,8 @@ app.use("/api/urls", urlRoutes);
 app.get("/", (req, res) => {
     res.send("URL Shortener API is running!");
 });
+
+app.get("/:shortCode", redirectUrl);
 
 const PORT = process.env.PORT || 5000;
 

@@ -57,4 +57,30 @@ const createShortUrl = async (req, res) => {
     }
 };
 
-export { createShortUrl };
+export { createShortUrl, redirectUrl };
+
+const redirectUrl = async (req, res) => {
+    try {
+        const { shortCode } = req.params;
+
+        const url = await Url.findOneAndUpdate(
+            { shortCode },
+            { $inc: { clicks: 1 } },
+            { new: true }
+        );
+
+        if (!url) {
+            return res.status(404).json({
+                message: "Short URL not found"
+            });
+        }
+
+        return res.redirect(url.originalUrl);
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+};
